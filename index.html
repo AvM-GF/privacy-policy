@@ -1,71 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #222;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 24px 16px;
-            background-color: #fafafa;
-        }
-        .container {
-            background: #fff;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-        h1 { font-size: 1.8rem; margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 12px; }
-        h2 { font-size: 1.25rem; margin-top: 24px; color: #111; }
-        p, li { color: #444; }
-        code { background: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
-        .date { color: #777; font-size: 0.9rem; margin-bottom: 20px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BillSafe, CarVora, Savory Vault</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #161a23;
+      --border: #262c3a;
+      --text: #e6e8ee;
+      --muted: #9aa3b2;
+      --accent: #00d084;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f5f7;
+        --card: #ffffff;
+        --border: #e1e4ea;
+        --text: #14171f;
+        --muted: #5a6270;
+        --accent: #00875a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #090a0f;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 6px;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 26px 0 10px;
+      color: var(--accent);
+    }
+    p, li {
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0 0 14px;
+    }
+    li { margin-bottom: 8px; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .badge {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<div class="container">
-    <h1>Privacy Policy</h1>
-    <p class="date">Effective Date: November 23, 2026</p>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1 id="page-title">Privacy Policy</h1>
+        <p class="updated" id="page-updated">Effective Date: December 2, 2026</p>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btn-uk" onclick="setLang('uk')">Українська</button>
+      </div>
+    </div>
 
-    <p>This Privacy Policy applies to mobile applications (including <strong>GaRF</strong> and other utilities) developed and published on Google Play by <strong>AvM</strong> ("Developer", "we", "us", or "our").</p>
+    <!-- ENGLISH VERSION -->
+    <div id="content-en">
+      <p>This Privacy Policy applies to all mobile applications developed and published by the developer (<strong>avm-gf</strong>), including:</p>
+      <div class="badge-row">
+        <span class="badge">BillSafe (Скринька)</span>
+        <span class="badge">CarVora (Мій Гараж)</span>
+        <span class="badge">Savory Vault</span>
+      </div>
 
-    <h2>1. Local-First Architecture &amp; Data Encryption</h2>
-    <p>Our applications are built on a strict privacy-first, offline-first architecture. We do <strong>not</strong> operate backend servers to collect, store, or process your personal information.</p>
-    <p>All user-entered and generated data—including vehicle profiles, maintenance logs, fuel records, insurance policies, attached documents, photos, and fuel receipts—is stored <strong>exclusively locally on your device</strong> inside encrypted storage protected by <code>SQLCipher</code> database encryption and <code>AES-256-GCM</code> file encryption.</p>
+      <h2>1. Offline-First &amp; Local Data Storage</h2>
+      <p>Our applications are built on a strict <strong>offline-first and local-first</strong> architecture. We do not operate external cloud servers, do not require account registration, and do not collect, transmit, or store your personal records, receipts, vehicle logs, or recipes on our servers.</p>
+      <ul>
+        <li><strong>On-Device Encryption:</strong> Sensitive databases and attached files (such as receipt photos, warranty cards, PDF manuals, and service records) are stored locally in your device's private storage and protected using industry-standard encryption (SQLCipher and AES-256-GCM).</li>
+        <li><strong>Local Backups:</strong> You can manually export and import encrypted backup files (e.g., <code>.vaultbackup</code>) using Android's system Storage Access Framework (SAF). These files are encrypted with your own passphrase and saved only to the local folder or location you explicitly choose.</li>
+      </ul>
 
-    <h2>2. Device Permissions</h2>
-    <p>The application requests sensitive system permissions solely for on-device functionality:</p>
-    <ul>
-        <li><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Used strictly locally when you capture photos of documents, vehicle records, or scan receipts (including on-device OCR processing). Captured images are encrypted and stored locally on your device and are never uploaded to our servers.</li>
-        <li><strong>Storage &amp; Media:</strong> Used only when you explicitly import files/images or export local backups and reports (such as PDF or CSV files).</li>
-        <li><strong>Notifications &amp; Alarms:</strong> Used solely to trigger local maintenance reminders, insurance expiration alerts, or timers scheduled by you on the device.</li>
-    </ul>
+      <h2>2. Camera, Photos &amp; On-Device OCR</h2>
+      <p>To help you digitize receipts, barcodes, or labels without invasive permissions, our apps rely on official Android system pickers and scanners (such as Android Photo Picker, Google Play Services Document Scanner, and Barcode Scanner).</p>
+      <ul>
+        <li>All text recognition (OCR via Google ML Kit and Tesseract) runs <strong>100% locally on your device</strong>. Images and extracted text are never uploaded to third-party servers for processing.</li>
+      </ul>
 
-    <h2>3. External API Requests (VIN Decoding)</h2>
-    <p>The application does not transmit your personal data in the background. The only external network request initiated by the app's functional features occurs when you explicitly trigger a VIN lookup: in that case, <strong>only the Vehicle Identification Number (VIN)</strong> is sent via HTTPS to the official U.S. National Highway Traffic Safety Administration (NHTSA) public API (<code>vpic.nhtsa.dot.gov</code>) solely to retrieve technical vehicle specifications.</p>
+      <h2>3. In-App Purchases &amp; Subscriptions</h2>
+      <p>Paid features, subscriptions, and lifetime licenses are processed exclusively through <strong>Google Play Billing</strong>. We do not collect, process, or have access to your credit card numbers, billing address, or financial credentials. Google Play provides us only with anonymized purchase tokens and subscription status flags to unlock Pro functionality.</p>
 
-    <h2>4. No Telemetry, Analytics, or Advertising</h2>
-    <p>Our applications contain <strong>no advertisements</strong>, collect <strong>no usage telemetry</strong>, and integrate no third-party behavioral tracking SDKs. Google Play may independently collect anonymized crash diagnostics in accordance with the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+      <h2>4. Network Requests &amp; Third-Party Services</h2>
+      <p>Because our apps work offline by default, network access is used only for specific user-initiated or essential utility actions:</p>
+      <ul>
+        <li><strong>Google Play Services:</strong> Used for billing verification, on-device ML Kit / barcode scanning modules, and app updates.</li>
+        <li><strong>Public Reference Lookups:</strong> Certain features may fetch public, non-personal reference data (such as currency exchange rates, public vehicle specification decoding by VIN via NHTSA API in CarVora, or public product manuals requested by the user). No personal user profile is attached to these requests.</li>
+      </ul>
 
-    <h2>5. Data Control &amp; Deletion</h2>
-    <p>You have full physical control over your encrypted data. You can delete individual records inside the app, wipe all application data via Android system settings, or uninstall the app to permanently remove all locally stored databases and encrypted files.</p>
+      <h2>5. Analytics &amp; Advertising</h2>
+      <p>Our applications do <strong>not</strong> include third-party advertising SDKs, behavioral trackers, or cross-app profiling tools, and we never sell or rent user data.</p>
 
-    <h2>6. In-App Purchases &amp; Subscriptions (Google Play Billing)</h2>
-    <p>CarVora offers optional paid subscriptions and a one-time purchase to unlock extended Pro features. All financial transactions are processed exclusively through the official Google Play Billing service—the developer never collects, stores, or has access to your credit card details or payment credentials. To verify your Pro status, the app receives only a technical purchase token and purchase history status from Google Play, which is cached locally on your device for offline access and is never shared with third parties. You can manage or cancel your subscription at any time in your Google Play account settings, and payment processing is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
-    
-    <h2>7. Children's Privacy</h2>
-    <p>Our applications are not intended for children under the age of 13, and we do not knowingly collect any data from children.</p>
+      <h2>6. Data Retention &amp; Deletion</h2>
+      <p>Since all application data resides exclusively on your device, you retain full control over it at all times. You can delete individual entries inside the app, wipe all app data via Android System Settings, or uninstall the application to permanently erase all locally stored records. Any manually exported backup files remain under your sole control.</p>
 
-    <h2>8. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy to reflect future app updates. The latest version will always remain available at this URL.</p>
+      <h2>7. Children's Privacy</h2>
+      <p>Our applications are not directed to children under the age of 13, and we do not knowingly collect any personal information from children.</p>
 
-    <h2>9. Contact</h2>
-    <p>If you have any questions regarding this Privacy Policy, please contact: <a href="mailto:avm.grf.bk@gmail.com">avm.grf.bk@gmail.com</a></p>
-</div>
+      <h2>8. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect new features or legal requirements. Any updates will be published on this page with a revised effective date.</p>
+
+      <h2>9. Contact Us</h2>
+      <p>If you have any questions regarding privacy or data security in BillSafe, CarVora, or Savory Vault, please contact the developer at: <a href="mailto:avm.grf.bk@gmail.com">your-developer-email@gmail.com</a></p>
+    </div>
+
+    <!-- UKRAINIAN VERSION -->
+    <div id="content-uk" class="hidden">
+      <p>Ця Політика конфіденційності поширюється на всі мобільні додатки, розроблені та опубліковані розробником (<strong>avm-gf</strong>), зокрема:</p>
+      <div class="badge-row">
+        <span class="badge">BillSafe (Скринька)</span>
+        <span class="badge">CarVora (Мій Гараж)</span>
+        <span class="badge">Savory Vault</span>
+      </div>
+
+      <h2>1. Принцип Offline-First та локальне зберігання даних</h2>
+      <p>Наші додатки побудовані за суворою архітектурою <strong>offline-first та local-first</strong>. Ми не використовуємо власні хмарні сервери, не вимагаємо реєстрації акаунту та не збираємо, не передаємо й не зберігаємо ваші особисті записи, чеки, історію обслуговування авто чи рецепти на зовнішніх серверах.</p>
+      <ul>
+        <li><strong>Шифрування на пристрої:</strong> Бази даних та прикріплені файли (фото чеків, гарантійні талони, PDF-інструкції, сервісні записи) зберігаються локально у захищеному сховищі вашого пристрою із застосуванням сучасного шифрування (SQLCipher та AES-256-GCM).</li>
+        <li><strong>Локальні резервні копії:</strong> Ви можете вручну експортувати та імпортувати зашифровані файли бекапів (наприклад, <code>.vaultbackup</code>) через системний провідник Android (Storage Access Framework). Такі файли шифруються вашою власною парольною фразою і зберігаються виключно туди, куди ви вкажете.</li>
+      </ul>
+
+      <h2>2. Камера, фото та офлайн-розпізнавання тексту (OCR)</h2>
+      <p>Для сканування чеків, штрихкодів або етикеток без запиту зайвих системних дозволів додатки використовують офіційні системні інструменти Android (Android Photo Picker, Google Play Services Document Scanner та Barcode Scanner).</p>
+      <ul>
+        <li>Усе розпізнавання тексту (OCR через Google ML Kit та Tesseract) виконується <strong>на 100% локально на вашому пристрої</strong>. Зображення та розпізнаний текст ніколи не надсилаються на сторонні сервери.</li>
+      </ul>
+
+      <h2>3. Внутрішні покупки та підписки</h2>
+      <p>Платні функції, підписки та довічні ліцензії обробляються виключно через <strong>Google Play Billing</strong>. Ми не збираємо, не обробляємо і не маємо доступу до номерів ваших банківських карток чи платіжних реквізитів. Google Play передає додатку лише знеособлений токен покупки та статус підписки для активації Pro-функцій.</p>
+
+      <h2>4. Мережеві запити та сторонні сервіси</h2>
+      <p>Оскільки додатки працюють офлайн за замовчуванням, доступ до інтернету використовується лише для окремих сервісних функцій за ініціативою користувача:</p>
+      <ul>
+        <li><strong>Google Play Services:</strong> Перевірка покупок, завантаження локальних модулів сканування ML Kit / штрихкодів та оновлення додатка.</li>
+        <li><strong>Публічні довідкові запити:</strong> Окремі функції можуть завантажувати публічні довідкові дані (наприклад, курси валют, розшифровку характеристик авто за VIN-кодом через публічний API NHTSA у CarVora або пошук публічних PDF-інструкцій за запитом користувача). Жодні персональні дані користувача до цих запитів не додаються.</li>
+      </ul>
+
+      <h2>5. Аналітика та реклама</h2>
+      <p>Наші додатки <strong>не містять</strong> рекламних SDK, трекерів поведінки чи засобів міжпрограмного стеження. Ми ніколи не продаємо і не передаємо дані користувачів третім особам.</p>
+
+      <h2>6. Зберігання та видалення даних</h2>
+      <p>Оскільки всі дані додатка зберігаються виключно на вашому пристрої, ви маєте над ними повний контроль. Ви можете видаляти окремі записи всередині додатка, очистити всі дані через налаштування Android або видалити додаток, щоб назавжди стерти всі локальні записи. Вручну створені файли резервних копій залишаються під вашим особистим контролем.</p>
+
+      <h2>7. Конфіденційність дітей</h2>
+      <p>Наші додатки не призначені для дітей віком до 13 років, і ми свідомо не збираємо жодної персональної інформації від дітей.</p>
+
+      <h2>8. Зміни до цієї Політики</h2>
+      <p>Ми можемо періодично оновлювати цю Політику конфіденційності у разі додавання нових функцій або зміни вимог платформи. Актуальна версія завжди публікується на цій сторінці із зазначенням дати оновлення.</p>
+
+      <h2>9. Контакти</h2>
+      <p>Якщо у вас виникли запитання щодо конфіденційності або безпеки даних у BillSafe, CarVora чи Savory Vault, зв’яжіться з розробником: <a href="mailto:avm.grf.bk@gmail.com">your-developer-email@gmail.com</a></p>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const isEn = lang === 'en';
+      document.getElementById('content-en').classList.toggle('hidden', !isEn);
+      document.getElementById('content-uk').classList.toggle('hidden', isEn);
+      document.getElementById('btn-en').classList.toggle('active', isEn);
+      document.getElementById('btn-uk').classList.toggle('active', !isEn);
+      document.getElementById('page-title').textContent = isEn ? 'Privacy Policy' : 'Політика конфіденційності';
+      document.getElementById('page-updated').textContent = isEn ? 'Effective Date: December 2, 2026' : 'Дата набрання чинності: 2 грудня 2026 р.';
+    }
+  </script>
 </body>
 </html>
